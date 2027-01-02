@@ -5,7 +5,7 @@ cd "${0:A:h}"
 
 # À augmenter quand le comportement des dossiers change :
 # ceux du Dock seront alors signalés comme à mettre à jour.
-version=1
+version=2
 
 app="build/DockFolders.app"
 rm -rf "$app"

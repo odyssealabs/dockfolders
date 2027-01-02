@@ -41,7 +41,7 @@ final class FolderPanel {
 
         // Un tour de boucle pour que l'état fermé soit affiché avant d'animer.
         DispatchQueue.main.async { [state] in
-            withAnimation(state.reduceMotion ? .easeOut(duration: 0.15) : .spring(duration: 0.42, bounce: 0.18)) {
+            withAnimation(state.reduceMotion ? .easeOut(duration: 0.12) : .spring(duration: 0.24, bounce: 0.12)) {
                 state.isOpen = true
             }
         }
@@ -49,7 +49,7 @@ final class FolderPanel {
 
     func close(completion: @escaping () -> Void = {}) {
         guard state.isOpen, let closing = window else { return }
-        withAnimation(.easeInOut(duration: state.reduceMotion ? 0.12 : 0.24)) {
+        withAnimation(.easeInOut(duration: state.reduceMotion ? 0.1 : 0.16)) {
             state.isOpen = false
         } completion: { [weak self] in
             // Rouvert entre-temps : cette fenêtre a déjà été remplacée.
